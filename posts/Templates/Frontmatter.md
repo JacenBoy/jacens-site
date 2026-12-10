@@ -2,7 +2,7 @@
 ---
 layout: <% postType %>.html
 title: ""
-date: <% tp.date.now() %>
+date: <% tp.date.now("YYYY-MM-DDTHH:mm:ssZ") %>
 <%* if (postType != "ship") { -%>
 thumbnail: ""
 <%* } -%>

@@ -8,6 +8,19 @@ const {encode} = require("html-entities");
 const {DateTime} = require("luxon");
 const crypto = require("crypto");
 
+const SITE_ZONE = "America/New_York";
+
+// Convert a post date to site-local (Eastern) time. Date-only front matter
+// (e.g. 2025-07-29) parses as UTC midnight, so treat that as midnight Eastern.
+// Timestamps with an offset (e.g. 2026-12-09T20:15:00-05:00) keep their exact instant.
+function toSiteDateTime(date) {
+	const utc = DateTime.fromJSDate(date, { zone: "utc" });
+	if (utc.hour === 0 && utc.minute === 0 && utc.second === 0 && utc.millisecond === 0) {
+		return DateTime.fromObject({ year: utc.year, month: utc.month, day: utc.day }, { zone: SITE_ZONE });
+	}
+	return utc.setZone(SITE_ZONE);
+}
+
 module.exports = async function(eleventyConfig) {
 	const { EleventyHtmlBasePlugin } = await import("@11ty/eleventy");
 
@@ -23,6 +36,7 @@ module.exports = async function(eleventyConfig) {
 	eleventyConfig.addPassthroughCopy("img");
 	eleventyConfig.addPassthroughCopy("styles");
 	eleventyConfig.addPassthroughCopy("scripts");
+	//eleventyConfig.addPassthroughCopy("assets");
 	eleventyConfig.addPassthroughCopy("favicon.ico");
 	eleventyConfig.addPassthroughCopy("robots.txt");
 
@@ -104,11 +118,15 @@ module.exports = async function(eleventyConfig) {
 	});
 
 	eleventyConfig.addFilter("toLocalTime", (date) => {
-		return DateTime.fromJSDate(date, {zone: "UTC"}).toLocaleString(DateTime.DATE_FULL);
+		return toSiteDateTime(date).toLocaleString(DateTime.DATE_FULL);
 	});
 
 	eleventyConfig.addFilter("toFeedTime", (date) => {
-		return DateTime.fromJSDate(date, {zone: "UTC"}).plus({ hours: 5 }).toISO();
+		return toSiteDateTime(date).toISO();
+	});
+
+	eleventyConfig.addFilter("slugDate", (date) => {
+		return toSiteDateTime(date).toFormat("yyyyLLdd");
 	});
 
 	eleventyConfig.addFilter("toUTC", (date) => {
