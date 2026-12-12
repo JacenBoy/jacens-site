@@ -1,6 +1,30 @@
+/*
+The Cinqcent and Acetate fonts are property of
+Chequered Ink Ltd. and should not be reused
+without their express permission.
+https://chequered.ink/font-license/
+*/
+@font-face {
+  font-family: "Cinqcent";
+  src: url("/assets/Cinqcent.otf");
+  font-weight: bold;
+}
+@font-face {
+  font-family: "Acetate";
+  src: url("/assets/Acetate.otf");
+}
+
+body {
+  font-family: "Acetate", serif;
+}
+
+p {
+  font-size: 1.5rem;
+
+}
+
 a {
   color: #0dcaf0;
-  
 }
 
 a:hover {
@@ -66,6 +90,8 @@ pre code {
 }
 
 .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
+  font-family: "Cinqcent", sans-serif;
+  letter-spacing: 0.08rem;
   margin-top: 3rem;
   margin-bottom: 0.75rem;
 }
